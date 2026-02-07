@@ -1,0 +1,8 @@
+-- Création de la base Sales Brain (PostgreSQL)
+-- À exécuter une seule fois, connecté en tant qu'utilisateur pouvant créer des bases.
+--
+-- Avec psql :
+--   psql -U postgres -c "CREATE DATABASE sales_brain ENCODING 'UTF8';"
+--
+-- Si la base existe déjà, vous verrez une erreur "already exists" (ignorable).
+-- Sinon, utilisez le script Node : npm run db:create
