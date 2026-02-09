@@ -21,11 +21,21 @@ npm run start:dev
 
 La base est créée automatiquement dans `./data/sales-brain.sqlite` au premier lancement.  
 API : http://localhost:3000 — Swagger : http://localhost:3000/api/docs
+UI : http://localhost:3000/ui
 
 Pour utiliser **PostgreSQL** plus tard : dans `.env` mettre `DB_TYPE=postgres` et renseigner `DB_HOST`, `DB_PORT`, etc., puis `npm run db:create` et `npm run db:migrate`.
 
 API : http://localhost:3000  
 Swagger : http://localhost:3000/api/docs
+UI : http://localhost:3000/ui
+
+## Redemarrer l'application
+
+```bash
+npm run start:dev
+```
+
+Si le port est deja utilise, arretez le process existant puis relancez la commande.
 
 ## Structure du projet
 

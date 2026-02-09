@@ -38,6 +38,8 @@ npm run start:dev
 L’API est disponible sur **http://localhost:3000**.  
 Documentation interactive : **http://localhost:3000/api/docs**.
 
+Interface web (UI légère) : **http://localhost:3000/ui**.
+
 ---
 
 ## 3. Premier démarrage (créer le premier compte)

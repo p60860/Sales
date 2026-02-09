@@ -4,7 +4,7 @@ import { Repository } from 'typeorm';
 import { Company } from '../companies/entities/company.entity';
 import { CompaniesService } from '../companies/companies.service';
 import { UsersService } from '../users/users.service';
-import { ApiKeysService } from '../api-keys.service';
+import { ApiKeysService } from './api-keys.service';
 
 export interface SetupBody {
   companyName: string;

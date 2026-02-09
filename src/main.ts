@@ -1,8 +1,9 @@
 import { mkdirSync, existsSync } from 'fs';
-import { dirname } from 'path';
+import { dirname, join } from 'path';
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
@@ -10,7 +11,11 @@ async function bootstrap() {
     const dir = dirname(process.env.DB_PATH);
     if (dir && !existsSync(dir)) mkdirSync(dir, { recursive: true });
   }
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+
+  app.useStaticAssets(join(process.cwd(), 'public', 'ui'), {
+    prefix: '/ui/',
+  });
 
   app.useGlobalPipes(
     new ValidationPipe({

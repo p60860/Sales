@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sales Brain – Onboarding & Workflow</title>
+  <link rel="stylesheet" href="/ui/styles.css" />
+</head>
+
+<body class="theme-dark">
+  <!-- App Shell -->
+  <div class="app">
+    <!-- TOPBAR (Partie 6) -->
+    <header class="topbar">
+      <div class="topbar__left">
+        <div class="brand">
+          <div class="brand__dot"></div>
+          <div class="brand__name" id="companyNameLabel">—</div>
+        </div>
+
+        <div class="integrations">
+          <div class="integrations__title">Integrations (apps)</div>
+
+          <div class="integrations__controls">
+            <div class="field field--search">
+              <label class="field__label" for="appSearch">Rechercher</label>
+              <div class="field__control">
+                <input id="appSearch" type="search" placeholder="Gong, Salesforce, Apollo.io…" />
+                <button class="btn btn--ghost" type="button">Filtrer</button>
+              </div>
+            </div>
+
+            <div class="integrations__results" id="appCatalogResults" aria-label="Résultats de recherche"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar__right">
+        <div class="selection">
+          <div class="selection__title">Selection</div>
+          <div class="chips" id="selectedChips" aria-label="Apps sélectionnées"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- Optional left rail (Apps sélectionnées à glisser) -->
+      <aside class="rail">
+        <div class="rail__section">
+          <div class="rail__title">Utilisateur</div>
+          <div class="rail__user">
+            <div id="currentUserName" class="rail__user-name">Non connecte</div>
+            <div id="currentUserEmail" class="rail__user-email">—</div>
+          </div>
+          <button class="btn btn--ghost btn--full" id="adminDbBtn" type="button">Voir la base</button>
+          <button class="btn btn--ghost btn--full" id="logoutBtn" type="button">Se deconnecter</button>
+        </div>
+        <div class="rail__section">
+          <div class="rail__title">Apps sélectionnées</div>
+          <div class="rail__hint">Glisse vers le canvas</div>
+          <div class="rail__items" id="railItems"></div>
+        </div>
+
+        <div class="rail__section">
+          <div class="rail__title">Actions</div>
+          <button class="btn btn--full" id="linkModeBtn" type="button">Relier</button>
+          <button class="btn btn--ghost btn--full" type="button">Zoom +</button>
+          <button class="btn btn--ghost btn--full" type="button">Zoom -</button>
+          <div class="rail__divider"></div>
+          <div class="field">
+            <label class="field__label" for="n8nWebhookUrl">Endpoint n8n (test)</label>
+            <div class="field__control">
+              <input id="n8nWebhookUrl" type="text" placeholder="https://n8n.example/webhook/xxx" />
+            </div>
+          </div>
+          <button class="btn btn--full" id="testN8nBtn" type="button">Tester n8n</button>
+        </div>
+      </aside>
+
+      <!-- WORKFLOW WINDOW (Partie 7) -->
+      <section class="workspace">
+        <div class="workspace__header">
+          <div>
+            <div class="workspace__title">Workflow (drag & drop)</div>
+            <div class="workspace__subtitle">Relie les noeuds pour créer un lien • Organise le workflow</div>
+          </div>
+          <div class="workspace__actions">
+            <button class="btn btn--ghost" type="button">Aligner</button>
+            <button class="btn" type="button">Exécuter</button>
+          </div>
+        </div>
+
+        <div class="canvas" id="canvas" aria-label="Canvas du workflow">
+          <!-- Wires (static demo) -->
+          <svg class="wires" id="wireLayer" viewBox="0 0 1400 700" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L8,3 L0,6" />
+              </marker>
+            </defs>
+
+            <!-- main chain -->
+            <path class="wire" marker-end="url(#arrow)" d="M 245 210 C 310 210, 320 210, 385 210" />
+            <path class="wire" marker-end="url(#arrow)" d="M 635 210 C 700 210, 710 210, 775 210" />
+
+            <!-- decision branches -->
+            <path class="wire" marker-end="url(#arrow)" d="M 920 185 C 1000 140, 1030 120, 1110 120" />
+            <path class="wire" marker-end="url(#arrow)" d="M 920 235 C 1000 280, 1030 315, 1110 315" />
+
+            <!-- dashed tool links -->
+            <path class="wire wire--dash" d="M 510 260 C 500 340, 430 380, 370 410" />
+            <path class="wire wire--dash" d="M 540 260 C 560 340, 610 380, 650 410" />
+            <path class="wire wire--dash" d="M 585 260 C 650 330, 740 370, 860 410" />
+            <path class="wire wire--dash" d="M 455 260 C 420 330, 345 360, 250 410" />
+          </svg>
+
+          <!-- Nodes (static layout demo) -->
+          <article class="node node--trigger" data-node-id="trigger" style="left:60px; top:150px;">
+            <div class="node__icon node__icon--trigger">⚡</div>
+            <div class="node__content">
+              <div class="node__title">On “Create User” form submission</div>
+              <div class="node__subtitle">Trigger</div>
+            </div>
+            <div class="port port--out"></div>
+          </article>
+
+          <article class="node node--agent" data-node-id="agent" style="left:380px; top:135px;">
+            <div class="node__icon node__icon--agent">🤖</div>
+            <div class="node__content">
+              <div class="node__title">AI Agent</div>
+              <div class="node__subtitle">Tools Agent</div>
+            </div>
+            <div class="ports">
+              <div class="port port--in"></div>
+              <div class="port port--out"></div>
+            </div>
+
+            <div class="node__footer">
+              <span class="mini-label">Chat Model*</span>
+              <span class="mini-label">Memory</span>
+              <span class="mini-label">Tool</span>
+              <button class="mini-btn" type="button" aria-label="Ajouter un outil">+</button>
+            </div>
+          </article>
+
+          <article class="node node--decision" data-node-id="decision" style="left:775px; top:145px;">
+            <div class="node__icon node__icon--decision">⎇</div>
+            <div class="node__content">
+              <div class="node__title">Is manager?</div>
+              <div class="node__subtitle">Condition</div>
+            </div>
+            <div class="ports ports--decision">
+              <div class="port port--in"></div>
+              <div class="port port--out port--out-true" title="true"></div>
+              <div class="port port--out port--out-false" title="false"></div>
+            </div>
+          </article>
+
+          <article class="node node--slack" data-node-id="slack-add" style="left:1110px; top:70px;">
+            <div class="node__icon node__icon--slack">S</div>
+            <div class="node__content">
+              <div class="node__title">Add to channel</div>
+              <div class="node__subtitle">invite: channel</div>
+            </div>
+            <div class="ports">
+              <div class="port port--in"></div>
+              <div class="port port--out"></div>
+            </div>
+            <button class="node__plus" type="button" aria-label="Ajouter une action">+</button>
+          </article>
+
+          <article class="node node--slack" data-node-id="slack-update" style="left:1110px; top:265px;">
+            <div class="node__icon node__icon--slack">S</div>
+            <div class="node__content">
+              <div class="node__title">Update profile</div>
+              <div class="node__subtitle">updateProfile: user</div>
+            </div>
+            <div class="ports">
+              <div class="port port--in"></div>
+              <div class="port port--out"></div>
+            </div>
+            <button class="node__plus" type="button" aria-label="Ajouter une action">+</button>
+          </article>
+
+          <!-- Tool bubbles -->
+          <article class="bubble" style="left:170px; top:390px;">
+            <div class="bubble__icon bubble__icon--anthropic">AI</div>
+            <div class="bubble__title">Anthropic Chat Model</div>
+            <div class="bubble__meta">Model</div>
+          </article>
+
+          <article class="bubble" style="left:290px; top:390px;">
+            <div class="bubble__icon bubble__icon--pg">🐘</div>
+            <div class="bubble__title">Postgres Chat Memory</div>
+            <div class="bubble__meta">Memory</div>
+          </article>
+
+          <article class="bubble" style="left:570px; top:390px;">
+            <div class="bubble__icon bubble__icon--entra">◇</div>
+            <div class="bubble__title">Microsoft Entra ID</div>
+            <div class="bubble__meta">getAll: user</div>
+          </article>
+
+          <article class="bubble" style="left:780px; top:390px;">
+            <div class="bubble__icon bubble__icon--jira">◆</div>
+            <div class="bubble__title">Jira Software</div>
+            <div class="bubble__meta">create: user</div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ONBOARDING OVERLAY (Parties 3 → 5) -->
+  <div class="overlay" id="onboarding" role="dialog" aria-modal="true" aria-label="Onboarding technique">
+    <div class="wizard">
+      <div class="wizard__header">
+        <div class="wizard__title">Onboarding technique</div>
+        <div class="wizard__subtitle">Réalise les étapes 3 → 5 (une seule fois pour 3)</div>
+        <div id="wizardMessage" class="muted" style="margin-top:6px;"></div>
+        <div class="field" style="margin-top:10px;">
+          <label class="field__label" for="apiBaseUrl">API Base URL</label>
+          <div class="field__control">
+            <input id="apiBaseUrl" type="text" placeholder="http://localhost:3000" />
+          </div>
+        </div>
+      </div>
+
+      <div class="stepper" aria-label="Progression">
+        <div class="stepper__step is-active" data-step="3">
+          <div class="stepper__dot">3</div>
+          <div class="stepper__label">Setup initial</div>
+        </div>
+        <div class="stepper__line"></div>
+        <div class="stepper__step" data-step="4">
+          <div class="stepper__dot">4</div>
+          <div class="stepper__label">Login (JWT)</div>
+        </div>
+        <div class="stepper__line"></div>
+        <div class="stepper__step" data-step="5">
+          <div class="stepper__dot">5</div>
+          <div class="stepper__label">API key (n8n)</div>
+        </div>
+      </div>
+      <div class="wizard__quick">
+        <button class="btn btn--ghost btn--small" type="button" data-jump="4">
+          J'ai deja une societe → Login
+        </button>
+      </div>
+
+      <!-- STEP 3 -->
+      <section class="wizardstep is-visible" data-step="3">
+        <div class="panel">
+          <div class="panel__title">3) Setup initial (une seule fois)</div>
+          <div class="panel__hint">Renseigne société, email, mot de passe → “Créer company + admin”</div>
+
+          <div class="grid2">
+            <div class="field">
+              <label class="field__label" for="companyName">Société</label>
+              <div class="field__control">
+                <input id="companyName" type="text" placeholder="Ex: Lalouque SRL" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="adminEmail">Email admin</label>
+              <div class="field__control">
+                <input id="adminEmail" type="email" placeholder="admin@domaine.com" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="adminPassword">Mot de passe</label>
+              <div class="field__control">
+                <input id="adminPassword" type="password" placeholder="••••••••" />
+                <button class="btn btn--ghost btn--small" type="button">Afficher</button>
+              </div>
+            </div>
+
+            <div class="callout">
+              <div class="callout__title">Important</div>
+              <div class="callout__text">Copie l’apiKey affichée : elle ne sera plus montrée.</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" type="button" data-next data-action="setup">Créer company + admin</button>
+          </div>
+          <div class="actions actions--split">
+            <div class="muted">Mode rapide (sans email/mot de passe)</div>
+            <button class="btn btn--ghost" type="button" data-action="create-company">
+              Créer société uniquement
+            </button>
+          </div>
+
+          <div class="token">
+            <div class="field">
+              <label class="field__label" for="setupApiKey">apiKey</label>
+              <div class="field__control">
+                <input id="setupApiKey" type="text" value="" readonly />
+                <button class="btn btn--ghost btn--small" type="button" data-copy="setupApiKey">Copier</button>
+              </div>
+            </div>
+            <div class="hint">Stockage recommandé : .env / Vault / Secret Manager.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="wizardstep" data-step="4">
+        <div class="panel">
+          <div class="panel__title">4) Login (JWT)</div>
+          <div class="panel__hint">Renseigne email + mot de passe → le token est stocké automatiquement</div>
+
+          <div class="grid2">
+            <div class="field">
+              <label class="field__label" for="loginEmail">Email</label>
+              <div class="field__control">
+                <input id="loginEmail" type="email" placeholder="admin@domaine.com" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="loginPassword">Mot de passe</label>
+              <div class="field__control">
+                <input id="loginPassword" type="password" placeholder="••••••••" />
+              </div>
+            </div>
+          </div>
+
+          <div class="actions actions--split">
+            <button class="btn btn--ghost" type="button" data-back>Retour</button>
+            <button class="btn" type="button" data-next data-action="login">Se connecter</button>
+          </div>
+          <div class="actions">
+            <button class="btn btn--ghost btn--small" type="button" data-jump="3">
+              Je dois faire le setup
+            </button>
+          </div>
+
+          <div class="status ok">✓ Token JWT stocké localement</div>
+        </div>
+      </section>
+
+      <!-- STEP 5 -->
+      <section class="wizardstep" data-step="5">
+        <div class="panel">
+          <div class="panel__title">5) API key (pour n8n)</div>
+          <div class="panel__hint">Clique “Créer API key” → l’API key est stockée localement</div>
+
+          <div class="actions">
+            <button class="btn" type="button" data-action="create-api-key">Créer API key</button>
+          </div>
+
+          <div class="token">
+            <div class="field">
+              <label class="field__label" for="n8nApiKey">API key</label>
+              <div class="field__control">
+                <input id="n8nApiKey" type="text" value="" readonly />
+                <button class="btn btn--ghost btn--small" type="button" data-copy="n8nApiKey">Copier</button>
+              </div>
+            </div>
+            <div class="hint">Tu pourras l’utiliser dans n8n via un header (ex: x-api-key).</div>
+          </div>
+
+          <div class="actions actions--split">
+            <button class="btn btn--ghost" type="button" data-back>Retour</button>
+            <button class="btn" type="button" data-finish>Terminer</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="wizard__footer">
+        <div class="muted">Partie 8 (n8n webhook) : on la traite ensuite.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN DB OVERLAY -->
+  <div class="overlay overlay--admin" id="adminDbOverlay" role="dialog" aria-modal="true" aria-label="Base de donnees" style="display:none;">
+    <div class="wizard">
+      <div class="wizard__header">
+        <div class="wizard__title">Base de donnees</div>
+        <div class="wizard__subtitle">Vue backend des donnees</div>
+      </div>
+      <div class="wizardstep is-visible">
+        <div class="panel">
+          <div class="actions actions--split">
+            <button class="btn btn--ghost" id="adminDbClose" type="button">Fermer</button>
+            <button class="btn" id="adminDbRefresh" type="button">Rafraichir</button>
+          </div>
+          <pre class="admin-output" id="adminDbContent">Chargement...</pre>
+        </div>
+        <div class="panel" style="margin-top:12px;">
+          <div class="panel__title">Creer une societe</div>
+          <div class="panel__hint">Cree une company + admin + API key (email unique).</div>
+          <div class="grid2">
+            <div class="field">
+              <label class="field__label" for="adminCompanyName">Societe</label>
+              <div class="field__control">
+                <input id="adminCompanyName" type="text" placeholder="Ex: ACME" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="adminCompanyEmail">Email admin</label>
+              <div class="field__control">
+                <input id="adminCompanyEmail" type="email" placeholder="admin@acme.com" />
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="adminCompanyPassword">Mot de passe</label>
+              <div class="field__control">
+                <input id="adminCompanyPassword" type="password" placeholder="••••••••" />
+              </div>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn" id="adminCreateCompany" type="button">Creer la societe</button>
+          </div>
+          <pre class="admin-output" id="adminCreateCompanyResult"></pre>
+        </div>
+        <div class="panel" style="margin-top:12px;">
+          <div class="panel__title">Reset base (POC)</div>
+          <div class="panel__hint">Supprime toutes les donnees. Irreversible.</div>
+          <div class="field">
+            <label class="field__label" for="adminResetConfirm">Tape RESET pour confirmer</label>
+            <div class="field__control">
+              <input id="adminResetConfirm" type="text" placeholder="RESET" />
+            </div>
+          </div>
+          <div class="actions actions--split">
+            <div class="muted">N'autoriser qu'en dev.</div>
+            <button class="btn" id="adminResetBtn" type="button">Reset DB</button>
+          </div>
+          <pre class="admin-output" id="adminResetResult"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS optionnel (navigation wizard / hide overlay) -->
+  <script src="/ui/app.js"></script>
+</body>
+</html>
