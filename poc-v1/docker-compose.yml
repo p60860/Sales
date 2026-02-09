@@ -1,0 +1,15 @@
+services:
+  app:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: "file:/app/dev.db"
+    command: >
+      sh -c "npm install
+      && npx prisma db push
+      && npm run seed
+      && npm run dev -- --hostname 0.0.0.0"

@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Rule {
+  id             String   @id @default(cuid())
+  name           String
+  enabled        Boolean  @default(true)
+  sourceApp      String
+  targetApp      String
+  conditionsJson Json
+  actionsJson    Json
+  createdAt      DateTime @default(now())
+
+  runs RuleRunLog[]
+}
+
+model RuleRunLog {
+  id         String   @id @default(cuid())
+  ruleId     String
+  inputJson  Json
+  outputJson Json
+  status     String
+  createdAt  DateTime @default(now())
+
+  rule Rule @relation(fields: [ruleId], references: [id], onDelete: Cascade)
+}
